@@ -1,14 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Award, MapPin } from "lucide-react";
 import { ABOUT_HIGHLIGHTS, BRAND_CONFIG } from "@/data/siteData";
 
-interface AboutSectionProps {
-  onBookClick: () => void;
-}
-
-export default function AboutSection({ onBookClick }: AboutSectionProps) {
+export default function AboutSection() {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -73,10 +70,10 @@ export default function AboutSection({ onBookClick }: AboutSectionProps) {
           <p className="text-espresso/80 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
             Welcome to <strong>GoldenBrush by Sumita</strong>. Trained at the{" "}
             <strong>{BRAND_CONFIG.academy}</strong> as a certified{" "}
-            <strong>Makeup Artist, Hair Stylist, and Nail Art Expert</strong>, I
-            bring <strong>{BRAND_CONFIG.experience}</strong> of hands-on
-            experience in luxury bridal makeovers, party glam, hairstyling, and
-            custom nail art. Working professionally across{" "}
+            <strong>Makeup Artist, Hair Stylist, and Nail Art Expert</strong>.
+            With <strong>{BRAND_CONFIG.experience}</strong>, I specialize in
+            luxury bridal makeovers, party glam, hairstyling, and custom nail
+            art across{" "}
             <strong>{BRAND_CONFIG.location}</strong>, my goal is to craft
             effortless, long-wearing looks that make you feel radiant and
             confident.
@@ -99,12 +96,12 @@ export default function AboutSection({ onBookClick }: AboutSectionProps) {
           </div>
 
           <div className="pt-2">
-            <button
-              onClick={onBookClick}
-              className="px-7 py-3.5 bg-gold hover:bg-gold-dark text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-sm transition-colors shadow-sm"
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-sm bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
             >
               Book Consultation
-            </button>
+            </Link>
           </div>
         </div>
       </div>

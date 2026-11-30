@@ -12,7 +12,7 @@ export const BRAND_CONFIG = {
   tagline: "ENHANCE. EMPOWER. ELEVATE.",
   location: "Delhi NCR & Nepal",
   academy: "UK International London Beauty School, New Delhi",
-  experience: "2–3+ Years",
+  experience: "3 Years of Experience",
   phoneDisplay: "+91 8700836541",
   phoneRaw: "918700836541",
   email: "panditsumita9315@gmail.com",
@@ -206,7 +206,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 ];
 
 export const ABOUT_HIGHLIGHTS = [
-  { label: "Experience", value: "2–3+ Years" },
+  { label: "Experience", value: "3 Years of Experience" },
   { label: "Certified From", value: "UK International" },
   { label: "Regions Served", value: "Delhi NCR & Nepal" },
   { label: "Specialties", value: "Makeup, Hair & Nails" },

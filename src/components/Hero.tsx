@@ -1,14 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Award, MapPin, Sparkles } from "lucide-react";
 import { ABOUT_HIGHLIGHTS, BRAND_CONFIG } from "@/data/siteData";
 
-interface HeroProps {
-  onBookClick: () => void;
-}
-
-export default function Hero({ onBookClick }: HeroProps) {
+export default function Hero() {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -19,13 +16,13 @@ export default function Hero({ onBookClick }: HeroProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
         {/* Left Copy: Headline + Merged Bio + Stats */}
         <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-          <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-gold/40 shadow-[0_6px_18px_-6px_rgba(163,123,64,0.22)]">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-gold-dark">
+          <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-2 rounded-lg bg-white/95 border border-gold/40 shadow-[0_5px_0_rgba(201,111,134,0.13),0_12px_24px_-10px_rgba(163,123,64,0.32)]">
+            <span className="inline-flex items-center gap-1.5 font-serif text-sm font-semibold text-gold-dark">
               <Award className="w-3.5 h-3.5 text-gold-dark" />
               UK International Certified
             </span>
             <span className="w-1 h-1 rounded-full bg-gold" />
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#9E3A54]">
+            <span className="inline-flex items-center gap-1 font-serif text-sm font-semibold text-[#9E3A54]">
               <MapPin className="w-3.5 h-3.5 text-[#B55B72]" />
               {BRAND_CONFIG.location}
             </span>
@@ -43,9 +40,9 @@ export default function Hero({ onBookClick }: HeroProps) {
             Welcome to <strong>GoldenBrush by Sumita</strong>. Trained at{" "}
             <strong>{BRAND_CONFIG.academy}</strong> as a certified{" "}
             <strong>Makeup Artist, Hair Stylist, and Nail Art Expert</strong>, I
-            bring <strong>{BRAND_CONFIG.experience}</strong> of professional
-            experience in bridal makeovers, party glam, hairstyling, and custom
-            nail art across <strong>{BRAND_CONFIG.location}</strong>.
+            bring <strong>{BRAND_CONFIG.experience}</strong> to bridal
+            makeovers, party glam, hairstyling, and custom nail art across{" "}
+            <strong>{BRAND_CONFIG.location}</strong>.
           </p>
 
           {/* Merged Bio Stat Highlights */}
@@ -66,12 +63,12 @@ export default function Hero({ onBookClick }: HeroProps) {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-            <button
-              onClick={onBookClick}
-              className="w-full sm:w-auto px-7 py-3.5 bg-gold hover:bg-gold-dark text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-sm transition-colors shadow-sm"
+            <Link
+              href="/contact"
+              className="inline-flex w-full items-center justify-center rounded-sm bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2 sm:w-auto"
             >
               Book Your Appointment
-            </button>
+            </Link>
             <a
               href="#services"
               className="w-full sm:w-auto px-7 py-3.5 border border-gold/60 hover:border-gold-dark bg-white/75 text-espresso hover:text-gold-dark text-xs font-semibold tracking-[0.16em] uppercase rounded-sm transition-colors text-center"

@@ -158,14 +158,7 @@ export default function PortfolioSection() {
           className="mb-7 flex flex-wrap gap-2"
           aria-label="Filter portfolio by look"
         >
-          {CATEGORIES.map((category) => {
-            const count =
-              category === "All"
-                ? PORTFOLIO_ITEMS.length
-                : PORTFOLIO_ITEMS.filter((item) => item.category === category)
-                    .length;
-
-            return (
+          {CATEGORIES.map((category) => (
               <button
                 key={category}
                 type="button"
@@ -181,16 +174,13 @@ export default function PortfolioSection() {
                 }`}
               >
                 {category}
-                <span className="ml-1.5 opacity-70">{count}</span>
               </button>
-            );
-          })}
+          ))}
         </div>
 
         <div className="mb-4 flex items-center justify-between gap-4">
           <p className="text-xs text-espresso/60">
             {activeCategory === "All" ? "All looks" : `${activeCategory} looks`}
-            <span className="ml-1">({filtered.length})</span>
           </p>
           <div className="flex items-center gap-2">
             <button

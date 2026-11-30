@@ -52,8 +52,29 @@ export default function ReelsSection() {
                   <Instagram className="w-4 h-4 text-gold-dark" />
                 </div>
 
+                {/* Compact mobile preview: avoids Instagram's nested scroll container */}
+                <a
+                  href={reel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-44 items-center justify-between gap-5 px-5 bg-gradient-to-br from-[#FDF2F5] via-white to-[#F8E8ED] md:hidden"
+                  aria-label={`Watch ${reel.title} on Instagram`}
+                >
+                  <div className="min-w-0">
+                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-[#9E3A54]">
+                      Instagram Reel
+                    </p>
+                    <p className="font-serif text-xl leading-tight text-espresso">
+                      {reel.title}
+                    </p>
+                  </div>
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white text-gold-dark shadow-[0_8px_18px_-8px_rgba(159,76,100,0.45)]">
+                    <Play className="h-5 w-5 fill-current" />
+                  </span>
+                </a>
+
                 {/* Official Instagram Reel Embed */}
-                <div className="relative w-full h-[320px] sm:h-[340px] bg-[#FDF8F9]">
+                <div className="relative hidden h-[280px] w-full bg-[#FDF8F9] md:block sm:h-[300px] lg:h-[340px]">
                   <iframe
                     src={`https://www.instagram.com/reel/${reel.reelCode}/embed`}
                     title={reel.title}

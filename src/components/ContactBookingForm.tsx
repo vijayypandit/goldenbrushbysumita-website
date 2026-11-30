@@ -1,0 +1,221 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Brush,
+  CalendarDays,
+  ChevronDown,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
+import { BRAND_CONFIG, SERVICES } from "@/data/siteData";
+import { BookingFormData } from "@/types";
+
+interface ContactBookingFormProps {
+  defaultService: string;
+}
+
+export default function ContactBookingForm({
+  defaultService,
+}: ContactBookingFormProps) {
+  const [form, setForm] = useState<BookingFormData>({
+    name: "",
+    phone: "",
+    eventDate: "",
+    service: defaultService,
+    venueLocation: "",
+    notes: "",
+  });
+
+  const buildInquiryText = () =>
+    [
+      "Hello Sumita! I would like to inquire about booking with GoldenBrush by Sumita.",
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `Service: ${form.service}`,
+      `Event Date: ${form.eventDate || "Flexible / TBD"}`,
+      `Venue / Area: ${form.venueLocation || "Not provided"}`,
+      form.notes ? `Additional Details: ${form.notes}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+  const handleWhatsApp = () => {
+    const url = `https://wa.me/${BRAND_CONFIG.phoneRaw}?text=${encodeURIComponent(
+      buildInquiryText()
+    )}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const handleEmail = () => {
+    const subject = `Makeup Booking Inquiry - ${form.service} (${form.eventDate || "Date TBD"})`;
+    const url = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(buildInquiryText())}`;
+    window.location.href = url;
+  };
+
+  const fieldClass =
+    "w-full rounded-sm border border-gold/30 bg-white py-3 pl-10 pr-3.5 text-sm text-espresso placeholder:text-espresso/40 transition-colors focus:border-gold-dark focus:outline-none focus:ring-2 focus:ring-gold/20";
+  const fieldIconClass =
+    "pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-dark/75";
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        handleWhatsApp();
+      }}
+      className="space-y-5"
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="booking-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-espresso/75">
+            Your name
+          </label>
+          <div className="relative">
+            <UserRound className={fieldIconClass} aria-hidden="true" />
+            <input
+              id="booking-name"
+              type="text"
+              autoComplete="name"
+              required
+              value={form.name}
+              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              placeholder="e.g. Priya Sharma"
+              className={fieldClass}
+            />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="booking-phone" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-espresso/75">
+            Phone / WhatsApp
+          </label>
+          <div className="relative">
+            <Phone className={fieldIconClass} aria-hidden="true" />
+            <input
+              id="booking-phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              value={form.phone}
+              onChange={(event) => setForm({ ...form, phone: event.target.value })}
+              placeholder="+91 98765 43210"
+              className={fieldClass}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="booking-service" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-espresso/75">
+            Service
+          </label>
+          <div className="relative">
+            <Brush className={fieldIconClass} aria-hidden="true" />
+            <select
+              id="booking-service"
+              value={form.service}
+              onChange={(event) => setForm({ ...form, service: event.target.value })}
+              className={`${fieldClass} appearance-none pr-10`}
+            >
+              {SERVICES.map((service) => (
+                <option key={service.id} value={service.title}>
+                  {service.title}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-espresso/50"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="booking-date" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-espresso/75">
+            Event Date
+          </label>
+          <div className="relative">
+            <CalendarDays className={fieldIconClass} aria-hidden="true" />
+            <input
+              id="booking-date"
+              type="date"
+              value={form.eventDate}
+              onChange={(event) => setForm({ ...form, eventDate: event.target.value })}
+              className={fieldClass}
+            />
+          </div>
+          <p className="mt-1.5 text-[11px] text-espresso/55">
+            Leave blank if your date is flexible.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="booking-location" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-espresso/75">
+          Venue / Area
+        </label>
+        <div className="relative">
+          <MapPin className={fieldIconClass} aria-hidden="true" />
+          <input
+            id="booking-location"
+            type="text"
+            autoComplete="street-address"
+            value={form.venueLocation}
+            onChange={(event) =>
+              setForm({ ...form, venueLocation: event.target.value })
+            }
+            placeholder="City, area, or venue (e.g. South Delhi)"
+            className={fieldClass}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="booking-notes" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-espresso/75">
+          Additional Details
+        </label>
+        <div className="relative">
+          <Sparkles
+            className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-gold-dark/75"
+            aria-hidden="true"
+          />
+          <textarea
+            id="booking-notes"
+            rows={3}
+            value={form.notes}
+            onChange={(event) => setForm({ ...form, notes: event.target.value })}
+            placeholder="Number of looks, getting-ready time, and the style you love..."
+            className={`${fieldClass} resize-y pl-10`}
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <button
+          type="submit"
+          className="inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
+        >
+          <MessageCircle className="h-4 w-4" />
+          Send via WhatsApp
+        </button>
+        <button
+          type="button"
+          onClick={handleEmail}
+          className="inline-flex items-center justify-center gap-2 rounded-sm border border-gold px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-espresso transition-colors hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
+        >
+          <Mail className="h-4 w-4 text-gold-dark" />
+          Send via Email
+        </button>
+      </div>
+      <p className="text-center text-xs leading-relaxed text-espresso/60">
+        Your details will be added to a WhatsApp message or email for you to send.
+      </p>
+    </form>
+  );
+}

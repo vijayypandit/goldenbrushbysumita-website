@@ -1,27 +1,24 @@
 import {
-  Crown,
-  Sparkles,
-  Flower2,
-  Scissors,
+  Brush,
   Camera,
-  Paintbrush,
+  Gem,
+  Hand,
+  PartyPopper,
+  Scissors,
 } from "lucide-react";
+import Link from "next/link";
 import { SERVICES } from "@/data/siteData";
 
-interface ServicesSectionProps {
-  onBookService: (serviceTitle: string) => void;
-}
-
 const ICON_MAP = {
-  crown: Crown,
-  sparkles: Sparkles,
-  flower: Flower2,
+  crown: Brush,
+  sparkles: PartyPopper,
+  flower: Gem,
   scissors: Scissors,
   camera: Camera,
-  brush: Paintbrush,
+  brush: Hand,
 };
 
-export default function ServicesSection({ onBookService }: ServicesSectionProps) {
+export default function ServicesSection() {
   return (
     <section id="services" className="py-16 sm:py-20 bg-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,7 +48,10 @@ export default function ServicesSection({ onBookService }: ServicesSectionProps)
 
                 <div className="relative h-full bg-white border border-gold/25 group-hover:border-gold rounded-sm p-7 flex flex-col items-center text-center shadow-[0_10px_20px_-8px_rgba(23,20,18,0.14)] transition-transform duration-300 group-hover:-translate-y-1">
                   <div className="w-14 h-14 rounded-full bg-champagne/70 border border-gold/25 flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-white transition-colors">
-                    <Icon className="w-6 h-6 text-gold-dark group-hover:text-white stroke-[1.5] transition-colors" />
+                    <Icon
+                      aria-hidden="true"
+                      className="w-6 h-6 text-gold-dark group-hover:text-white stroke-[1.5] transition-colors"
+                    />
                   </div>
                   <h3 className="font-serif text-lg font-semibold text-espresso mb-2.5">
                     {service.title}
@@ -59,12 +59,12 @@ export default function ServicesSection({ onBookService }: ServicesSectionProps)
                   <p className="text-sm text-espresso/70 leading-relaxed mb-5 flex-1">
                     {service.description}
                   </p>
-                  <button
-                    onClick={() => onBookService(service.title)}
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(service.title)}`}
                     className="text-xs font-semibold tracking-[0.15em] uppercase text-gold-dark hover:text-espresso transition-colors"
                   >
                     Book This Service →
-                  </button>
+                  </Link>
                 </div>
               </div>
             );

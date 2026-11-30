@@ -1,8 +1,6 @@
-interface CtaBannerProps {
-  onBookClick: () => void;
-}
+import Link from "next/link";
 
-export default function CtaBanner({ onBookClick }: CtaBannerProps) {
+export default function CtaBanner() {
   return (
     <section className="relative bg-espresso text-ivory overflow-hidden">
       <div className="absolute inset-0 opacity-35">
@@ -25,12 +23,12 @@ export default function CtaBanner({ onBookClick }: CtaBannerProps) {
           </p>
         </div>
 
-        <button
-          onClick={onBookClick}
-          className="shrink-0 px-7 py-3.5 bg-gold hover:bg-gold-dark text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-sm transition-colors shadow-md"
+        <Link
+          href="/contact"
+          className="inline-flex shrink-0 items-center justify-center rounded-sm bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-espresso"
         >
           Book Your Appointment →
-        </button>
+        </Link>
       </div>
     </section>
   );

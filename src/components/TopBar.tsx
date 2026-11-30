@@ -3,42 +3,51 @@ import { BRAND_CONFIG } from "@/data/siteData";
 
 export default function TopBar() {
   return (
-    <div className="bg-espresso text-ivory/90 text-sm py-2.5 border-b border-gold/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-gold" />
+    <div className="border-b border-white/10 bg-[#342128] text-xs text-ivory/90 sm:text-sm">
+      <div className="mx-auto flex min-h-11 max-w-7xl flex-nowrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 flex-nowrap items-center gap-3 whitespace-nowrap sm:gap-5">
+          <span className="inline-flex shrink-0 items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/25 bg-white/5">
+              <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            </span>
             <span>{BRAND_CONFIG.location}</span>
           </span>
+          <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 sm:block" />
           <a
             href={`tel:+${BRAND_CONFIG.phoneRaw}`}
-            className="inline-flex items-center gap-1.5 hover:text-gold transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 transition-colors hover:text-white"
           >
-            <Phone className="w-4 h-4 text-gold" />
-            <span>{BRAND_CONFIG.phoneDisplay}</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/25 bg-white/5">
+              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            </span>
+            <span className="font-medium tabular-nums">{BRAND_CONFIG.phoneDisplay}</span>
           </a>
           <a
             href={`mailto:${BRAND_CONFIG.email}`}
-            className="hidden sm:inline-flex items-center gap-1.5 hover:text-gold transition-colors"
+            className="hidden items-center gap-2 whitespace-nowrap transition-colors hover:text-white md:inline-flex"
           >
-            <Mail className="w-4 h-4 text-gold" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/25 bg-white/5">
+              <Mail className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            </span>
             <span>{BRAND_CONFIG.email}</span>
           </a>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden md:inline text-ivory/65">Follow Me:</span>
+        <div className="hidden shrink-0 items-center gap-2 sm:flex">
+          <span className="hidden pr-1 text-[10px] font-medium tracking-wide text-ivory/55 md:inline">
+            Follow
+          </span>
           <a
             href={BRAND_CONFIG.socials.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 p-0.5 hover:scale-110 transition-transform shadow-sm"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 p-1 transition-colors hover:border-gold/50 hover:bg-white/10"
           >
             <img
               src="/images/instagram-24.png"
               alt="Instagram"
-              className="w-5 h-5 object-contain"
+              className="h-4 w-4 object-contain"
             />
           </a>
           <a
@@ -46,12 +55,12 @@ export default function TopBar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="YouTube"
-            className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 p-0.5 hover:scale-110 transition-transform shadow-sm"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 p-1 transition-colors hover:border-gold/50 hover:bg-white/10"
           >
             <img
               src="/images/youtube-24.png"
               alt="YouTube"
-              className="w-5 h-5 object-contain"
+              className="h-4 w-4 object-contain"
             />
           </a>
           <a
@@ -59,12 +68,12 @@ export default function TopBar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
-            className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 p-0.5 hover:scale-110 transition-transform shadow-sm"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 p-1 transition-colors hover:border-gold/50 hover:bg-white/10"
           >
             <img
               src="/images/facebook-24.png"
               alt="Facebook"
-              className="w-5 h-5 object-contain"
+              className="h-4 w-4 object-contain"
             />
           </a>
         </div>
