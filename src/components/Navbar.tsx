@@ -30,11 +30,11 @@ export default function Navbar() {
             width={1536}
             height={1024}
             sizes="130px"
-            className="h-20 sm:h-[86px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+            className="h-[82px] sm:h-[88px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase text-espresso/80">
+        <nav className="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-[0.14em] uppercase text-espresso/90">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}

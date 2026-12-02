@@ -21,7 +21,7 @@ const ICON_MAP = {
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-16 sm:py-20 bg-ivory">
+    <section id="services" className="scroll-mt-24 bg-ivory py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="text-xs font-semibold tracking-[0.22em] uppercase text-gold-dark mb-2">
@@ -36,7 +36,7 @@ export default function ServicesSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service) => {
             const Icon = ICON_MAP[service.iconName];
             return (

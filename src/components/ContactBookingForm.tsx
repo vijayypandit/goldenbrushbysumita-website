@@ -7,12 +7,13 @@ import {
   ChevronDown,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Sparkles,
   UserRound,
 } from "lucide-react";
+import Image from "next/image";
 import { BRAND_CONFIG, SERVICES } from "@/data/siteData";
+import { INDIAN_CITY_SUGGESTIONS } from "@/data/indianCities";
 import { BookingFormData } from "@/types";
 
 interface ContactBookingFormProps {
@@ -191,7 +192,9 @@ export default function ContactBookingForm({
           <input
             id="booking-location"
             type="text"
-            autoComplete="street-address"
+            autoComplete="address-level2"
+            list="indian-city-suggestions"
+            aria-describedby="booking-location-hint"
             value={form.venueLocation}
             onChange={(event) =>
               setForm({ ...form, venueLocation: event.target.value })
@@ -199,7 +202,18 @@ export default function ContactBookingForm({
             placeholder="City, area, or venue (e.g. South Delhi)"
             className={fieldClass}
           />
+          <datalist id="indian-city-suggestions">
+            {INDIAN_CITY_SUGGESTIONS.map(({ name, region }) => (
+              <option key={name} value={name} label={`${region}, India`} />
+            ))}
+          </datalist>
         </div>
+        <p
+          id="booking-location-hint"
+          className="mt-1.5 text-[11px] text-espresso/55"
+        >
+          Start typing for Indian city suggestions, or enter any area or venue.
+        </p>
       </div>
 
       <div>
@@ -225,9 +239,15 @@ export default function ContactBookingForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#0B7A43] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#086B3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7A43] focus-visible:ring-offset-2"
         >
-          <MessageCircle className="h-4 w-4" />
+          <Image
+            src="/images/whatsapp-24.svg"
+            alt=""
+            width={18}
+            height={18}
+            className="h-[18px] w-[18px] brightness-0 invert"
+          />
           Send via WhatsApp
         </button>
         <button

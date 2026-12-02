@@ -20,7 +20,7 @@ export interface TrustPillar {
   id: string;
   title: string;
   description: string;
-  iconName: "gem" | "wand" | "mapPin" | "shieldCheck";
+  iconName: "gem" | "mapPin" | "shieldCheck";
 }
 
 export interface PortfolioItem {

@@ -29,9 +29,17 @@ export default function CtaBanner() {
 
         <Link
           href="/contact"
-          className="inline-flex shrink-0 items-center justify-center rounded-sm bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-espresso"
+          aria-label="Book your appointment"
+          className="shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-espresso"
         >
-          Book Your Appointment →
+          <Image
+            src="/images/book_appointment.png"
+            alt="Book your appointment"
+            width={1920}
+            height={1280}
+            sizes="(max-width: 640px) 224px, 256px"
+            className="h-auto w-56 transition-transform duration-200 hover:scale-[1.03] sm:w-64"
+          />
         </Link>
       </div>
     </section>

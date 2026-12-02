@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import TrustStrip from "@/components/TrustStrip";
 import ServicesSection from "@/components/ServicesSection";
 import PortfolioSection from "@/components/PortfolioSection";
+import AboutSection from "@/components/AboutSection";
 import ReelsSection from "@/components/ReelsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CtaBanner from "@/components/CtaBanner";
@@ -21,6 +22,7 @@ export default function HomePage() {
         <TrustStrip />
         <ServicesSection />
         <PortfolioSection />
+        <AboutSection />
         <ReelsSection />
         <TestimonialsSection />
         <BookingSteps />

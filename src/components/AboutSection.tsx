@@ -1,110 +1,123 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { Award, MapPin } from "lucide-react";
+import Link from "next/link";
+import { Award } from "lucide-react";
 import { ABOUT_HIGHLIGHTS, BRAND_CONFIG } from "@/data/siteData";
 
 export default function AboutSection() {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section id="about" className="py-16 sm:py-24 bg-champagne/70">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Artist Portrait */}
-        <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-full max-w-sm">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 translate-x-3 translate-y-3 rounded-sm bg-gold/25 border border-gold/35 shadow-[12px_16px_28px_-8px_rgba(23,20,18,0.22)]"
-            />
-            <div className="relative aspect-[4/5] rounded-sm overflow-hidden border border-gold/30 bg-ivory shadow-lg">
-              {!imgError ? (
-                <Image
-                  src="/images/about-portrait.jpg"
-                  alt="Sumita — Founder of GoldenBrush"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 384px"
-                  className="w-full h-full object-cover object-top"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-ivory to-champagne">
-                  <Award className="w-10 h-10 text-gold-dark mb-4" />
-                  <p className="font-serif text-xl text-espresso mb-1">Sumita</p>
-                </div>
-              )}
-
-              {/* Floating Experience Badge */}
-              <div className="absolute bottom-4 right-4 bg-ivory/95 border border-gold/40 px-4 py-3 rounded-sm shadow-md text-center">
-                <p className="font-serif text-lg font-semibold text-espresso leading-tight">
-                  {BRAND_CONFIG.experience}
-                </p>
-                <p className="text-[10px] uppercase tracking-widest text-gold-dark">
-                  Bridal &amp; Studio Experience
-                </p>
+    <section
+      id="about"
+      className="scroll-mt-24 bg-gradient-to-br from-[#FFF7F9] via-ivory to-[#F4E2E7] py-16 sm:py-20"
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+        <div className="relative mx-auto w-full max-w-md lg:mx-0">
+          <div
+            aria-hidden="true"
+            className="absolute inset-2 -rotate-2 rounded-[1.6rem] border border-gold/30 bg-white/55"
+          />
+          <div className="relative aspect-[4/4.7] overflow-hidden rounded-[1.5rem] border border-white/80 bg-champagne shadow-[0_22px_52px_-28px_rgba(58,36,43,0.48)]">
+            {!imgError ? (
+              <Image
+                src="/images/about-portrait.jpg"
+                alt="Sumita, founder of GoldenBrush by Sumita"
+                fill
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 80vw, 448px"
+                className="object-cover object-[center_8%]"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-ivory to-champagne p-8 text-center">
+                <Award className="mb-3 h-9 w-9 text-gold-dark" />
+                <p className="font-serif text-xl text-espresso">Sumita</p>
               </div>
-            </div>
+            )}
+          </div>
+          <div className="absolute -bottom-4 right-1 z-10 flex h-32 w-32 flex-col items-center justify-center rounded-full border-[3px] border-white bg-[#FFF9FA]/95 text-center shadow-[0_12px_30px_-10px_rgba(58,36,43,0.42)] ring-1 ring-gold/35 sm:-bottom-5 sm:right-0 sm:h-36 sm:w-36 lg:-right-7">
+            <span className="font-sans text-3xl font-bold leading-none tracking-tight text-black sm:text-4xl">
+              {BRAND_CONFIG.experienceYears}
+            </span>
+            <span className="mt-2 text-[9px] font-semibold uppercase leading-tight tracking-[0.1em] text-gold-dark sm:text-[10px]">
+              Years Experience
+            </span>
           </div>
         </div>
 
-        {/* Right Bio & Redesigned Credential Card */}
-        <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-          <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-md bg-gradient-to-r from-white via-[#FFF9FA] to-champagne border border-gold/35 shadow-sm">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-gold-dark">
-              <Award className="w-4 h-4 text-gold-dark" />
-              {BRAND_CONFIG.academy}
-            </span>
-            <span className="hidden sm:inline-block w-px h-4 bg-gold/35" />
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#9E3A54]">
-              <MapPin className="w-3.5 h-3.5 text-[#B55B72]" />
-              {BRAND_CONFIG.location}
-            </span>
-          </div>
-
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-espresso">
+        <div className="pb-2 text-left lg:py-4">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
+            Meet the artist
+          </p>
+          <h2 className="font-serif text-3xl font-medium leading-tight text-espresso sm:text-4xl">
             Hi, I&apos;m Sumita
           </h2>
-          <p className="font-script text-3xl text-gold-dark -mt-2">
+          <p className="mt-1 font-script text-3xl text-[#A65069] sm:text-4xl">
             Your Beauty, My Passion
           </p>
 
-          <p className="text-espresso/80 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Welcome to <strong>GoldenBrush by Sumita</strong>. Trained at the{" "}
-            <strong>{BRAND_CONFIG.academy}</strong> as a certified{" "}
-            <strong>Makeup Artist, Hair Stylist, and Nail Art Expert</strong>.
-            With <strong>{BRAND_CONFIG.experience}</strong>, I specialize in
-            luxury bridal makeovers, party glam, hairstyling, and custom nail
-            art across{" "}
-            <strong>{BRAND_CONFIG.location}</strong>, my goal is to craft
-            effortless, long-wearing looks that make you feel radiant and
-            confident.
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-espresso/75 sm:text-base">
+            Welcome to <strong>GoldenBrush by Sumita</strong>. Trained at{" "}
+            <strong className="font-semibold text-espresso">
+              {BRAND_CONFIG.academy}
+            </strong>
+            , I create bridal and occasion looks across{" "}
+            <strong className="font-semibold text-espresso">
+              {BRAND_CONFIG.location}
+            </strong>
+            . My focus is on thoughtful, long-wearing makeup, hairstyling, and
+            nail looks that help you feel like yourself.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 pb-2">
-            {ABOUT_HIGHLIGHTS.map((stat) => (
+          <div className="mt-7 grid grid-cols-2 border-y border-gold/25 py-3 md:grid-cols-4 md:py-4">
+            {ABOUT_HIGHLIGHTS.map((stat, index) => (
               <div
                 key={stat.label}
-                className="bg-ivory/90 border border-gold/25 rounded-sm p-3.5 text-center lg:text-left shadow-sm"
+                className={`px-2 py-3 sm:px-4 ${
+                  index % 2 === 1 ? "border-l border-gold/20 pl-3" : "pr-3"
+                } ${index > 1 ? "border-t border-gold/20" : ""} ${
+                  index > 0 ? "md:border-l md:border-gold/20 md:pl-4" : "md:pl-0"
+                } md:border-t-0 md:py-0`}
               >
-                <p className="font-serif text-sm sm:text-base font-semibold text-espresso">
+                <p className="font-sans text-base font-bold leading-snug tracking-tight text-black tabular-nums sm:text-lg">
                   {stat.value}
                 </p>
-                <p className="text-[11px] uppercase tracking-wider text-espresso/65 mt-0.5">
+                <p className="mt-1 text-[11px] leading-snug text-black/75 sm:text-xs">
                   {stat.label}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="pt-2">
+          <div className="mt-5 inline-flex max-w-full items-center gap-3 rounded-md border-l-4 border-gold bg-white/85 px-4 py-3 shadow-sm">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-champagne text-gold-dark">
+              <Award aria-hidden="true" className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                Professional certification
+              </span>
+              <span className="mt-0.5 block font-serif text-sm font-semibold text-espresso">
+                UK International Certified
+              </span>
+            </span>
+          </div>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-sm bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center rounded-md bg-gold px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.13em] text-white shadow-sm transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
             >
-              Book Consultation
+              Book Your Appointment
             </Link>
+            <a
+              href="#services"
+              className="inline-flex items-center justify-center rounded-md border border-gold/40 bg-white/70 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.13em] text-espresso transition-colors hover:border-gold-dark hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
+            >
+              View Services
+            </a>
           </div>
         </div>
       </div>

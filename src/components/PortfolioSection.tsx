@@ -128,7 +128,7 @@ export default function PortfolioSection() {
   return (
     <section
       id="portfolio"
-      className="relative overflow-hidden border-y border-gold/15 bg-gradient-to-b from-[#FFF7F9] via-ivory to-[#FFF9FA] py-16 sm:py-20"
+      className="relative scroll-mt-24 overflow-hidden border-y border-gold/15 bg-gradient-to-b from-[#FFF7F9] via-ivory to-[#FFF9FA] py-16 sm:py-20"
     >
       <div
         aria-hidden="true"

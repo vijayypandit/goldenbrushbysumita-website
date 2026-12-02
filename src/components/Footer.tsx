@@ -69,15 +69,15 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ivory/20 bg-ivory/5 transition-colors hover:border-gold-light hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-espresso"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-white/20 via-[#C96F86]/35 to-[#2D1C23] shadow-[inset_0_1px_2px_rgba(255,255,255,0.55),inset_0_-3px_4px_rgba(17,10,13,0.4),0_4px_0_rgba(201,111,134,0.65),0_7px_12px_-5px_rgba(0,0,0,0.65)] transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:border-gold-light hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.65),0_5px_0_rgba(201,111,134,0.75),0_9px_14px_-5px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-espresso"
                   >
                     <Image
                       src={social.icon}
                       alt=""
-                      width={18}
-                      height={18}
+                      width={24}
+                      height={24}
                       unoptimized
-                      className="h-[18px] w-[18px] object-contain"
+                      className="h-6 w-6 object-contain drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]"
                     />
                   </a>
                 ))}

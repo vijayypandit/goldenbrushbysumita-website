@@ -28,7 +28,7 @@ const greatVibes = Great_Vibes({
 export const metadata: Metadata = {
   title: "GoldenBrush by Sumita | Bridal & Party Makeup Artist in Delhi NCR",
   description:
-    "Professional bridal makeup, party glam, engagement & mehendi looks, hair styling, and saree draping across Delhi NCR by Sumita.",
+    "Professional bridal makeup, party and engagement glam, Haldi & Mehndi looks, hair styling, and saree draping across Delhi NCR by Sumita.",
 };
 
 export default function RootLayout({

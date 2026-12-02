@@ -12,7 +12,11 @@ export const BRAND_CONFIG = {
   tagline: "ENHANCE. EMPOWER. ELEVATE.",
   location: "Delhi NCR & Nepal",
   academy: "UK International London Beauty School, New Delhi",
-  experience: "3 Years of Experience",
+  experienceYears: 3,
+  clientsServed: "150+",
+  clientSatisfaction: "100%",
+  googleRating: "4.5 / 5",
+  googleReviewCount: "150",
   phoneDisplay: "+91 8700836541",
   phoneRaw: "918700836541",
   email: "panditsumita9315@gmail.com",
@@ -32,12 +36,6 @@ export const TRUST_PILLARS: TrustPillar[] = [
     title: "UK International Certified",
     description: "Trained at UK International London Beauty School, New Delhi",
     iconName: "gem",
-  },
-  {
-    id: "customized-looks",
-    title: "Makeup, Hair & Nails",
-    description: "Complete bridal glam, hairstyling, saree draping & nail art",
-    iconName: "wand",
   },
   {
     id: "on-location",
@@ -60,23 +58,23 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Bespoke HD & Airbrush bridal transformations crafted to stay luminous from pheras to reception.",
     iconName: "crown",
-    imageSrc: "/images/makeup_icon_cutout.png",
+    imageSrc: "/images/bridal_makeup_products.png",
     category: "Bridal",
   },
   {
     id: "party-makeup",
-    title: "Party Makeup",
+    title: "Party & Engagement Makeup",
     description:
-      "Soft glam to bold evening looks for wedding guests, cocktail nights, and family celebrations.",
+      "Soft glam to bold looks for parties, engagements, wedding guests, cocktail nights, and family celebrations.",
     iconName: "sparkles",
     imageSrc: "/images/party_makeup_v2_final.png",
     category: "Party",
   },
   {
     id: "engagement-mehendi",
-    title: "Engagement & Mehendi",
+    title: "Haldi & Mehndi",
     description:
-      "Fresh, dewy daytime and sangeet-ready glam designed to complement floral and festive attire.",
+      "Fresh, dewy makeup for haldi and mehndi celebrations, styled to complement your festive look.",
     iconName: "flower",
     imageSrc: "/images/engagement_mehendi_icon_cutout.png",
     category: "Engagement",
@@ -99,11 +97,27 @@ export const SERVICES: ServiceItem[] = [
     category: "Bridal",
   },
   {
-    id: "photoshoots-lessons",
-    title: "Editorial & Makeup Lessons",
+    id: "photoshoots",
+    title: "Photoshoots",
     description:
-      "Camera-ready looks for pre-wedding & fashion shoots, plus one-on-one self-grooming lessons.",
+      "Camera-ready makeup for pre-wedding shoots, portraits, and personal-brand photography, tailored to your features and lighting.",
     iconName: "camera",
+    category: "Editorial",
+  },
+  {
+    id: "editorial-fashion",
+    title: "Editorial & Fashion Makeup",
+    description:
+      "High-fashion makeup for editorial shoots, runway-inspired looks, and creative projects.",
+    iconName: "sparkles",
+    category: "Editorial",
+  },
+  {
+    id: "self-grooming-lessons",
+    title: "Self-Grooming Lessons",
+    description:
+      "One-on-one lessons in makeup techniques and routines you can adapt to your own style.",
+    iconName: "brush",
     imageSrc: "/images/editorial_lessons_icon_cutout.png",
     category: "Editorial",
   },
@@ -211,10 +225,13 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 ];
 
 export const ABOUT_HIGHLIGHTS = [
-  { label: "Experience", value: "3 Years of Experience" },
-  { label: "Certified From", value: "UK International" },
-  { label: "Regions Served", value: "Delhi NCR & Nepal" },
-  { label: "Specialties", value: "Makeup, Hair & Nails" },
+  { label: "Years Experience", value: String(BRAND_CONFIG.experienceYears) },
+  { label: "Happy Clients", value: BRAND_CONFIG.clientsServed },
+  { label: "Client Satisfaction", value: BRAND_CONFIG.clientSatisfaction },
+  {
+    label: `Google rating · ${BRAND_CONFIG.googleReviewCount} reviews`,
+    value: BRAND_CONFIG.googleRating,
+  },
 ];
 
 export const TESTIMONIALS: TestimonialItem[] = [
@@ -232,7 +249,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
       "Booked Sumita for a family wedding party look and saree draping—everyone complimented how soft, luminous, and long-lasting my makeup was. Super punctual and warm!",
     clientName: "Kamini",
     location: "Delhi NCR",
-    service: "Party Makeup",
+    service: "Party & Engagement Makeup",
   },
   {
     id: "review-3",
