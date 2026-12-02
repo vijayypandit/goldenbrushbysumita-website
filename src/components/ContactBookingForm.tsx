@@ -76,10 +76,13 @@ export default function ContactBookingForm({
 
   const handleEmail = () => {
     const subject = `Booking enquiry - ${form.service} (${formatEventDate()})`;
-    const url = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(buildInquiryText("email"))}`;
-    window.location.href = url;
+    const url = new URL("https://mail.google.com/mail/");
+    url.searchParams.set("view", "cm");
+    url.searchParams.set("fs", "1");
+    url.searchParams.set("to", BRAND_CONFIG.email);
+    url.searchParams.set("su", subject);
+    url.searchParams.set("body", buildInquiryText("email"));
+    window.open(url.toString(), "_blank", "noopener,noreferrer");
   };
 
   const fieldClass =
@@ -237,7 +240,8 @@ export default function ContactBookingForm({
         </button>
       </div>
       <p className="text-center text-xs leading-relaxed text-espresso/60">
-        Your details will be added to a WhatsApp message or email for you to send.
+        WhatsApp opens a ready-to-send message; email opens a Gmail draft for you
+        to review and send.
       </p>
     </form>
   );
