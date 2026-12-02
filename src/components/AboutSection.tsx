@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Award, MapPin } from "lucide-react";
 import { ABOUT_HIGHLIGHTS, BRAND_CONFIG } from "@/data/siteData";
 
@@ -20,9 +21,11 @@ export default function AboutSection() {
             />
             <div className="relative aspect-[4/5] rounded-sm overflow-hidden border border-gold/30 bg-ivory shadow-lg">
               {!imgError ? (
-                <img
+                <Image
                   src="/images/about-portrait.jpg"
                   alt="Sumita — Founder of GoldenBrush"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 384px"
                   className="w-full h-full object-cover object-top"
                   onError={() => setImgError(true)}
                 />

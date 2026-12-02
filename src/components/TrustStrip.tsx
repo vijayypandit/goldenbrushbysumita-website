@@ -19,8 +19,14 @@ export default function TrustStrip() {
               key={item.id}
               className="flex flex-col items-center text-center px-3"
             >
-              <div className="w-12 h-12 rounded-full border border-gold/30 bg-champagne/60 flex items-center justify-center mb-3.5">
-                <Icon className="w-5 h-5 text-gold-dark stroke-[1.5]" />
+              <div className="relative mb-3.5 h-12 w-12">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-y-[3px] rounded-xl bg-[#D9A2B0] shadow-[0_3px_0_#C58697]"
+                />
+                <div className="relative flex h-full w-full items-center justify-center rounded-xl border border-white/90 bg-gradient-to-br from-white via-[#FDF5F7] to-[#F0D8DE] shadow-[inset_0_1px_2px_rgba(255,255,255,0.95),inset_0_-3px_5px_rgba(159,76,100,0.16),0_4px_8px_-4px_rgba(58,36,43,0.35)]">
+                  <Icon className="h-5 w-5 text-gold-dark drop-shadow-[0_1px_0_rgba(255,255,255,0.7)] stroke-[1.5]" />
+                </div>
               </div>
               <h3 className="font-serif text-base font-semibold text-espresso mb-1">
                 {item.title}

@@ -1,13 +1,17 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function CtaBanner() {
   return (
     <section className="relative bg-espresso text-ivory overflow-hidden">
       <div className="absolute inset-0 opacity-35">
-        <img
+        <Image
           src="/images/brushes-cta.jpg"
-          alt="Luxury GoldenBrush Makeup Brushes"
-          className="w-full h-full object-cover object-center"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/90 to-espresso/65" />

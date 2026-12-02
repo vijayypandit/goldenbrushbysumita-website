@@ -10,6 +10,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import { BRAND_CONFIG, PORTFOLIO_ITEMS } from "@/data/siteData";
 import { PortfolioItem, ServiceCategory } from "@/types";
 
@@ -39,9 +40,11 @@ function PortfolioCard({
       className="group relative block w-full aspect-[4/5] overflow-hidden rounded-md bg-champagne text-left shadow-[0_12px_28px_-14px_rgba(58,36,43,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark focus-visible:ring-offset-2"
     >
       {!imgError ? (
-        <img
+        <Image
           src={item.imageSrc}
           alt={item.title}
+          fill
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 256px"
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           onError={() => setImgError(true)}
@@ -98,17 +101,20 @@ export default function PortfolioSection() {
   }, []);
 
   const maxIndex = Math.max(0, filtered.length - slidesPerView);
-
-  useEffect(() => {
-    setCurrentIndex((previous) => (previous > maxIndex ? 0 : previous));
-  }, [activeCategory, maxIndex]);
+  const safeCurrentIndex = currentIndex > maxIndex ? 0 : currentIndex;
 
   const nextSlide = useCallback(() => {
-    setCurrentIndex((previous) => (previous >= maxIndex ? 0 : previous + 1));
+    setCurrentIndex((previous) => {
+      const current = previous > maxIndex ? 0 : previous;
+      return current >= maxIndex ? 0 : current + 1;
+    });
   }, [maxIndex]);
 
   const previousSlide = useCallback(() => {
-    setCurrentIndex((previous) => (previous <= 0 ? maxIndex : previous - 1));
+    setCurrentIndex((previous) => {
+      const current = previous > maxIndex ? 0 : previous;
+      return current <= 0 ? maxIndex : current - 1;
+    });
   }, [maxIndex]);
 
   useEffect(() => {
@@ -224,7 +230,7 @@ export default function PortfolioSection() {
           <div
             className="flex transition-transform duration-700 ease-out motion-reduce:transition-none"
             style={{
-              transform: `translateX(-${(currentIndex * 100) / slidesPerView}%)`,
+              transform: `translateX(-${(safeCurrentIndex * 100) / slidesPerView}%)`,
             }}
           >
             {filtered.map((item) => (
@@ -247,9 +253,9 @@ export default function PortfolioSection() {
                 type="button"
                 onClick={() => setCurrentIndex(index)}
                 aria-label={`Show portfolio slide ${index + 1}`}
-                aria-current={currentIndex === index}
+                aria-current={safeCurrentIndex === index}
                 className={`h-2 rounded-full transition-all duration-300 motion-reduce:transition-none ${
-                  currentIndex === index
+                  safeCurrentIndex === index
                     ? "w-7 bg-gold-dark"
                     : "w-2 bg-gold/35 hover:bg-gold/60"
                 }`}
@@ -271,11 +277,13 @@ export default function PortfolioSection() {
             className="relative grid max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-lg bg-ivory shadow-2xl md:grid-cols-[1.2fr_0.8fr]"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex max-h-[65vh] items-center justify-center bg-espresso md:max-h-[82vh]">
-              <img
+            <div className="relative h-[65vh] max-h-[65vh] w-full bg-espresso md:h-[82vh] md:max-h-[82vh]">
+              <Image
                 src={lightboxItem.imageSrc}
                 alt={lightboxItem.title}
-                className="max-h-[65vh] w-full object-contain md:max-h-[82vh]"
+                fill
+                sizes="(max-width: 767px) 100vw, 55vw"
+                className="object-contain"
               />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-9">

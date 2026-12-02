@@ -31,31 +31,54 @@ export default function ContactBookingForm({
     notes: "",
   });
 
-  const buildInquiryText = () =>
-    [
-      "Hello Sumita! I would like to inquire about booking with GoldenBrush by Sumita.",
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-      `Service: ${form.service}`,
-      `Event Date: ${form.eventDate || "Flexible / TBD"}`,
-      `Venue / Area: ${form.venueLocation || "Not provided"}`,
-      form.notes ? `Additional Details: ${form.notes}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
+  const formatEventDate = () =>
+    form.eventDate
+      ? new Intl.DateTimeFormat("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(new Date(`${form.eventDate}T00:00:00`))
+      : "Flexible / to be confirmed";
+
+  const buildInquiryText = (channel: "whatsapp" | "email") => {
+    const heading = (text: string) =>
+      channel === "whatsapp" ? `*${text}*` : text;
+    const detail = (label: string, value: string) =>
+      channel === "whatsapp"
+        ? `• *${label}:* ${value}`
+        : `${label}: ${value}`;
+
+    return [
+      "Hello Sumita,",
+      "",
+      "I'd like to enquire about booking with GoldenBrush by Sumita. Here are my details:",
+      "",
+      heading("Contact details"),
+      detail("Name", form.name.trim()),
+      detail("Phone / WhatsApp", form.phone.trim()),
+      "",
+      heading("Event details"),
+      detail("Service", form.service),
+      detail("Event date", formatEventDate()),
+      detail("Venue / area", form.venueLocation.trim() || "Not provided"),
+      detail("Additional details", form.notes.trim() || "Not provided"),
+      "",
+      "Thank you. I look forward to hearing from you.",
+    ].join("\n");
+  };
 
   const handleWhatsApp = () => {
     const url = `https://wa.me/${BRAND_CONFIG.phoneRaw}?text=${encodeURIComponent(
-      buildInquiryText()
+      buildInquiryText("whatsapp")
     )}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleEmail = () => {
-    const subject = `Makeup Booking Inquiry - ${form.service} (${form.eventDate || "Date TBD"})`;
+    const subject = `Booking enquiry - ${form.service} (${formatEventDate()})`;
     const url = `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(
       subject
-    )}&body=${encodeURIComponent(buildInquiryText())}`;
+    )}&body=${encodeURIComponent(buildInquiryText("email"))}`;
     window.location.href = url;
   };
 

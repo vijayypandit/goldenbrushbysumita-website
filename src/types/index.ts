@@ -12,6 +12,7 @@ export interface ServiceItem {
   title: string;
   description: string;
   iconName: "crown" | "sparkles" | "flower" | "scissors" | "camera" | "brush";
+  imageSrc?: string;
   category: Exclude<ServiceCategory, "All">;
 }
 

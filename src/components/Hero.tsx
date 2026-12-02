@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Award, MapPin, Sparkles } from "lucide-react";
 import { ABOUT_HIGHLIGHTS, BRAND_CONFIG } from "@/data/siteData";
 
@@ -87,9 +88,12 @@ export default function Hero() {
             />
             <div className="relative aspect-[4/5] rounded-sm overflow-hidden shadow-xl border border-gold/30 bg-gradient-to-b from-champagne to-champagne-deep">
               {!imgError ? (
-                <img
+                <Image
                   src="/images/about-portrait.jpg"
                   alt="Sumita — GoldenBrush by Sumita"
+                  fill
+                  preload
+                  sizes="(max-width: 640px) 100vw, 448px"
                   className="w-full h-full object-cover object-top"
                   onError={() => setImgError(true)}
                 />

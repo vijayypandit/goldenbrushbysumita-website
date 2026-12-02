@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { CalendarDays, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
@@ -13,6 +14,9 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
+const BOOKING_LINK_CLASS =
+  "inline-flex items-center justify-center gap-2 rounded-[0.75rem_0.25rem_0.75rem_0.25rem] border border-[#E8AABD] bg-[#9F4C64] px-5 py-3 text-xs font-semibold tracking-[0.08em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),0_8px_18px_-8px_rgba(90,36,53,0.65)] transition-colors duration-200 hover:bg-[#873D54] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C96F86] focus-visible:ring-offset-2 motion-reduce:transition-none";
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -20,9 +24,12 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-gradient-to-r from-[#FFF7F9]/95 via-[#FFFDFD]/95 to-[#FAEEF1]/95 backdrop-blur-md border-b border-gold/25 shadow-[0_4px_20px_-6px_rgba(181,91,114,0.12)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-28 flex items-center justify-between gap-4">
         <Link href="/#home" className="flex items-center gap-3 shrink-0 group">
-          <img
+          <Image
             src="/images/goldenbrush-logo.png"
             alt="GoldenBrush by Sumita Logo"
+            width={1536}
+            height={1024}
+            sizes="130px"
             className="h-20 sm:h-[86px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
           />
         </Link>
@@ -42,9 +49,10 @@ export default function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-[#C96F86] to-[#B65D76] text-white text-xs font-semibold tracking-[0.12em] rounded-full border border-white/50 shadow-[0_8px_22px_-8px_rgba(159,76,100,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(159,76,100,0.72)]"
+            className={`hidden sm:inline-flex ${BOOKING_LINK_CLASS}`}
           >
-            Book Now
+            <CalendarDays aria-hidden="true" className="h-4 w-4 text-[#F2C9D4]" />
+            <span>Book Now</span>
           </Link>
           <button
             type="button"
@@ -72,9 +80,10 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="flex w-full items-center justify-center mt-2 py-3.5 bg-gradient-to-r from-[#C96F86] to-[#B65D76] text-white text-xs font-semibold tracking-[0.12em] rounded-full border border-white/50 shadow-[0_8px_22px_-8px_rgba(159,76,100,0.65)] transition-all"
+            className={`mt-2 flex w-full ${BOOKING_LINK_CLASS}`}
           >
-            Book Now
+            <CalendarDays aria-hidden="true" className="h-4 w-4 text-[#F2C9D4]" />
+            <span>Book Now</span>
           </Link>
         </div>
       )}

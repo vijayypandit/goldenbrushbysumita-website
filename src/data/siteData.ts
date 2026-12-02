@@ -60,6 +60,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Bespoke HD & Airbrush bridal transformations crafted to stay luminous from pheras to reception.",
     iconName: "crown",
+    imageSrc: "/images/makeup_icon_cutout.png",
     category: "Bridal",
   },
   {
@@ -68,6 +69,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Soft glam to bold evening looks for wedding guests, cocktail nights, and family celebrations.",
     iconName: "sparkles",
+    imageSrc: "/images/party_makeup_v2_final.png",
     category: "Party",
   },
   {
@@ -76,6 +78,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Fresh, dewy daytime and sangeet-ready glam designed to complement floral and festive attire.",
     iconName: "flower",
+    imageSrc: "/images/engagement_mehendi_icon_cutout.png",
     category: "Engagement",
   },
   {
@@ -92,6 +95,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Custom bridal nail art, gel extensions, and luxury nail finishes by a certified Nail Art Expert.",
     iconName: "brush",
+    imageSrc: "/images/nailart_icon_cutout.png",
     category: "Bridal",
   },
   {
@@ -100,6 +104,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Camera-ready looks for pre-wedding & fashion shoots, plus one-on-one self-grooming lessons.",
     iconName: "camera",
+    imageSrc: "/images/editorial_lessons_icon_cutout.png",
     category: "Editorial",
   },
 ];

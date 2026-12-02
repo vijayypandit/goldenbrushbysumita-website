@@ -63,7 +63,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark shadow-sm">
+            <p className="mb-4 inline-flex items-center gap-2.5 border-l-2 border-gold py-1 pl-3 text-xs font-medium tracking-wide text-gold-dark">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               A personal booking experience
             </p>

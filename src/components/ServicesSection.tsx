@@ -6,6 +6,7 @@ import {
   PartyPopper,
   Scissors,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@/data/siteData";
 
@@ -47,11 +48,22 @@ export default function ServicesSection() {
                 />
 
                 <div className="relative h-full bg-white border border-gold/25 group-hover:border-gold rounded-sm p-7 flex flex-col items-center text-center shadow-[0_10px_20px_-8px_rgba(23,20,18,0.14)] transition-transform duration-300 group-hover:-translate-y-1">
-                  <div className="w-14 h-14 rounded-full bg-champagne/70 border border-gold/25 flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-white transition-colors">
-                    <Icon
-                      aria-hidden="true"
-                      className="w-6 h-6 text-gold-dark group-hover:text-white stroke-[1.5] transition-colors"
-                    />
+                  <div className="relative mb-5 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-gold/25 bg-champagne/70">
+                    {service.imageSrc ? (
+                      <Image
+                        src={service.imageSrc}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="56px"
+                        className="rounded-full object-cover"
+                      />
+                    ) : (
+                      <Icon
+                        aria-hidden="true"
+                        className="w-6 h-6 text-gold-dark stroke-[1.5]"
+                      />
+                    )}
                   </div>
                   <h3 className="font-serif text-lg font-semibold text-espresso mb-2.5">
                     {service.title}

@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail } from "lucide-react";
+import Image from "next/image";
 import { BRAND_CONFIG } from "@/data/siteData";
 
 export default function TopBar() {
@@ -7,9 +8,7 @@ export default function TopBar() {
       <div className="mx-auto flex min-h-11 max-w-7xl flex-nowrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 flex-nowrap items-center gap-3 whitespace-nowrap sm:gap-5">
           <span className="inline-flex shrink-0 items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/25 bg-white/5">
-              <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            </span>
+            <MapPin className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
             <span>{BRAND_CONFIG.location}</span>
           </span>
           <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 sm:block" />
@@ -17,18 +16,14 @@ export default function TopBar() {
             href={`tel:+${BRAND_CONFIG.phoneRaw}`}
             className="inline-flex shrink-0 items-center gap-2 transition-colors hover:text-white"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/25 bg-white/5">
-              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            </span>
+            <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
             <span className="font-medium tabular-nums">{BRAND_CONFIG.phoneDisplay}</span>
           </a>
           <a
             href={`mailto:${BRAND_CONFIG.email}`}
             className="hidden items-center gap-2 whitespace-nowrap transition-colors hover:text-white md:inline-flex"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/25 bg-white/5">
-              <Mail className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            </span>
+            <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
             <span>{BRAND_CONFIG.email}</span>
           </a>
         </div>
@@ -42,11 +37,14 @@ export default function TopBar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 p-1 transition-colors hover:border-gold/50 hover:bg-white/10"
+            className="inline-flex h-7 w-7 items-center justify-center p-1 transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#342128]"
           >
-            <img
+            <Image
               src="/images/instagram-24.png"
-              alt="Instagram"
+              alt=""
+              width={24}
+              height={24}
+              unoptimized
               className="h-4 w-4 object-contain"
             />
           </a>
@@ -55,11 +53,14 @@ export default function TopBar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="YouTube"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 p-1 transition-colors hover:border-gold/50 hover:bg-white/10"
+            className="inline-flex h-7 w-7 items-center justify-center p-1 transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#342128]"
           >
-            <img
+            <Image
               src="/images/youtube-24.png"
-              alt="YouTube"
+              alt=""
+              width={24}
+              height={24}
+              unoptimized
               className="h-4 w-4 object-contain"
             />
           </a>
@@ -68,11 +69,14 @@ export default function TopBar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 p-1 transition-colors hover:border-gold/50 hover:bg-white/10"
+            className="inline-flex h-7 w-7 items-center justify-center p-1 transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#342128]"
           >
-            <img
+            <Image
               src="/images/facebook-24.png"
-              alt="Facebook"
+              alt=""
+              width={24}
+              height={24}
+              unoptimized
               className="h-4 w-4 object-contain"
             />
           </a>
