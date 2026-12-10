@@ -1,8 +1,14 @@
 import { MapPin, Phone, Mail } from "lucide-react";
 import Image from "next/image";
 import { BRAND_CONFIG } from "@/data/siteData";
+import { DEFAULT_SITE_PROFILE } from "@/data/siteProfile";
+import type { SiteProfile } from "@/types";
 
-export default function TopBar() {
+export default function TopBar({
+  profile = DEFAULT_SITE_PROFILE,
+}: {
+  profile?: SiteProfile;
+}) {
   return (
     <div className="border-b border-white/10 bg-[#342128] text-xs text-ivory/90 sm:text-sm">
       <div className="mx-auto flex min-h-11 max-w-7xl flex-nowrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -13,18 +19,18 @@ export default function TopBar() {
           </span>
           <span aria-hidden="true" className="hidden h-4 w-px bg-white/15 sm:block" />
           <a
-            href={`tel:+${BRAND_CONFIG.phoneRaw}`}
+            href={`tel:+${profile.phone_raw}`}
             className="inline-flex shrink-0 items-center gap-2 transition-colors hover:text-white"
           >
             <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-            <span className="font-medium tabular-nums">{BRAND_CONFIG.phoneDisplay}</span>
+            <span className="font-medium tabular-nums">{profile.phone_display}</span>
           </a>
           <a
-            href={`mailto:${BRAND_CONFIG.email}`}
+            href={`mailto:${profile.email}`}
             className="hidden items-center gap-2 whitespace-nowrap transition-colors hover:text-white md:inline-flex"
           >
             <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-            <span>{BRAND_CONFIG.email}</span>
+            <span>{profile.email}</span>
           </a>
         </div>
 
@@ -33,7 +39,7 @@ export default function TopBar() {
             Follow
           </span>
           <a
-            href={BRAND_CONFIG.socials.instagramUrl}
+            href={profile.instagram_url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -49,7 +55,7 @@ export default function TopBar() {
             />
           </a>
           <a
-            href={BRAND_CONFIG.socials.youtubeUrl}
+            href={profile.youtube_url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="YouTube"
@@ -65,7 +71,7 @@ export default function TopBar() {
             />
           </a>
           <a
-            href={BRAND_CONFIG.socials.facebookUrl}
+            href={profile.facebook_url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"

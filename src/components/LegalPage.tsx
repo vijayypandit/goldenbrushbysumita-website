@@ -1,7 +1,8 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import TopBar from "@/components/TopBar";
-import { BRAND_CONFIG } from "@/data/siteData";
+import { DEFAULT_SITE_PROFILE } from "@/data/siteProfile";
+import type { SiteProfile } from "@/types";
 
 export interface LegalSection {
   title: string;
@@ -14,6 +15,7 @@ interface LegalPageProps {
   introduction: string;
   lastUpdated: string;
   sections: LegalSection[];
+  profile?: SiteProfile;
 }
 
 export default function LegalPage({
@@ -21,10 +23,11 @@ export default function LegalPage({
   introduction,
   lastUpdated,
   sections,
+  profile = DEFAULT_SITE_PROFILE,
 }: LegalPageProps) {
   return (
     <div className="flex min-h-screen flex-col">
-      <TopBar />
+      <TopBar profile={profile} />
       <Navbar />
       <main className="flex-1 bg-gradient-to-br from-[#FFF7F9] via-ivory to-[#FFF8FA] py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -68,16 +71,16 @@ export default function LegalPage({
           <p className="mt-7 text-sm text-espresso/70">
             Questions? Contact us at{" "}
             <a
-              href={`mailto:${BRAND_CONFIG.email}`}
+              href={`mailto:${profile.email}`}
               className="font-medium text-gold-dark underline decoration-gold/40 underline-offset-4 hover:decoration-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark"
             >
-              {BRAND_CONFIG.email}
+              {profile.email}
             </a>
             .
           </p>
         </div>
       </main>
-      <Footer />
+      <Footer profile={profile} />
     </div>
   );
 }

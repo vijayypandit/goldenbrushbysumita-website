@@ -1,7 +1,13 @@
 import { Instagram, Play, ExternalLink } from "lucide-react";
-import { BRAND_CONFIG, FEATURED_REELS } from "@/data/siteData";
+import { FEATURED_REELS } from "@/data/siteData";
+import { DEFAULT_SITE_PROFILE } from "@/data/siteProfile";
+import type { SiteProfile } from "@/types";
 
-export default function ReelsSection() {
+export default function ReelsSection({
+  profile = DEFAULT_SITE_PROFILE,
+}: {
+  profile?: SiteProfile;
+}) {
   return (
     <section
       id="reels"
@@ -23,13 +29,13 @@ export default function ReelsSection() {
           </div>
 
           <a
-            href={BRAND_CONFIG.socials.instagramUrl}
+            href={profile.instagram_url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 border border-gold/35 text-xs font-semibold tracking-[0.14em] uppercase text-espresso hover:border-gold hover:text-gold-dark transition-all shadow-sm"
           >
             <Instagram className="w-4 h-4 text-[#B55B72]" />
-            <span>{BRAND_CONFIG.socials.instagramHandle}</span>
+            <span>{profile.instagram_handle}</span>
           </a>
         </div>
 

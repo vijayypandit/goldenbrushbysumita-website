@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/LegalPage";
+import { getPublicSiteProfile } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | GoldenBrush by Sumita",
@@ -49,13 +50,16 @@ const SECTIONS: LegalSection[] = [
   },
 ];
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage() {
+  const profile = await getPublicSiteProfile();
+
   return (
     <LegalPage
       title="Privacy Policy"
       introduction="This policy explains what information you may share when enquiring about services from GoldenBrush by Sumita and how it is handled."
       lastUpdated="December 2, 2026"
       sections={SECTIONS}
+      profile={profile}
     />
   );
 }

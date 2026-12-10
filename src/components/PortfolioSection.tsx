@@ -11,8 +11,9 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
-import { BRAND_CONFIG, PORTFOLIO_ITEMS } from "@/data/siteData";
-import { PortfolioItem, ServiceCategory } from "@/types";
+import { PORTFOLIO_ITEMS } from "@/data/siteData";
+import { DEFAULT_SITE_PROFILE } from "@/data/siteProfile";
+import { PortfolioItem, ServiceCategory, SiteProfile } from "@/types";
 
 const CATEGORIES: ServiceCategory[] = [
   "All",
@@ -46,6 +47,7 @@ function PortfolioCard({
           fill
           sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 256px"
           loading="lazy"
+          unoptimized={item.imageSrc.startsWith("http")}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           onError={() => setImgError(true)}
         />
@@ -70,7 +72,13 @@ function PortfolioCard({
   );
 }
 
-export default function PortfolioSection() {
+export default function PortfolioSection({
+  items = PORTFOLIO_ITEMS,
+  profile = DEFAULT_SITE_PROFILE,
+}: {
+  items?: PortfolioItem[];
+  profile?: SiteProfile;
+}) {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("All");
   const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -79,8 +87,8 @@ export default function PortfolioSection() {
 
   const filtered =
     activeCategory === "All"
-      ? PORTFOLIO_ITEMS
-      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
+      ? items
+      : items.filter((item) => item.category === activeCategory);
 
   useEffect(() => {
     const updateSlidesPerView = () => {
@@ -150,7 +158,7 @@ export default function PortfolioSection() {
           </div>
 
           <a
-            href={BRAND_CONFIG.socials.instagramUrl}
+            href={profile.instagram_url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-gold-dark transition-colors hover:text-espresso"
@@ -283,6 +291,7 @@ export default function PortfolioSection() {
                 alt={lightboxItem.title}
                 fill
                 sizes="(max-width: 767px) 100vw, 55vw"
+                unoptimized={lightboxItem.imageSrc.startsWith("http")}
                 className="object-contain"
               />
             </div>
@@ -297,7 +306,7 @@ export default function PortfolioSection() {
                 {lightboxItem.caption}
               </p>
               <a
-                href={BRAND_CONFIG.socials.instagramUrl}
+                href={profile.instagram_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-gold-dark hover:text-espresso"

@@ -31,6 +31,20 @@ export interface PortfolioItem {
   caption: string;
 }
 
+export interface SiteProfile {
+  bio: string;
+  portrait_url: string;
+  phone_display: string;
+  phone_raw: string;
+  email: string;
+  hours: string;
+  instagram_handle: string;
+  instagram_url: string;
+  youtube_handle: string;
+  youtube_url: string;
+  facebook_url: string;
+}
+
 export interface ReelItem {
   id: string;
   reelCode: string;

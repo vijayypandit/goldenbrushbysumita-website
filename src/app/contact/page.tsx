@@ -11,6 +11,7 @@ import {
   PhoneCall,
   Sparkles,
 } from "lucide-react";
+import { getPublicSiteProfile } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact & Book | GoldenBrush by Sumita",
@@ -41,13 +42,16 @@ const BOOKING_STEPS = [
 ];
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const { service } = await searchParams;
+  const [{ service }, profile] = await Promise.all([
+    searchParams,
+    getPublicSiteProfile(),
+  ]);
   const defaultService =
     SERVICES.find((item) => item.title === service)?.title ?? SERVICES[0].title;
 
   return (
     <div className="flex min-h-screen flex-col">
-      <TopBar />
+      <TopBar profile={profile} />
       <Navbar />
       <main
         id="contact-form"
@@ -170,12 +174,12 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   </p>
                 </div>
               </div>
-              <ContactBookingForm defaultService={defaultService} />
+              <ContactBookingForm defaultService={defaultService} profile={profile} />
             </div>
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer profile={profile} />
     </div>
   );
 }

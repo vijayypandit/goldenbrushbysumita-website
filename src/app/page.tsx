@@ -10,26 +10,32 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import CtaBanner from "@/components/CtaBanner";
 import BookingSteps from "@/components/BookingSteps";
 import Footer from "@/components/Footer";
+import { getPublicPortfolio, getPublicSiteProfile } from "@/lib/site-data";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [profile, portfolio] = await Promise.all([
+    getPublicSiteProfile(),
+    getPublicPortfolio(),
+  ]);
+
   return (
     <div className="min-h-screen flex flex-col">
-      <TopBar />
+      <TopBar profile={profile} />
       <Navbar />
 
       <main className="flex-1">
         <Hero />
         <TrustStrip />
         <ServicesSection />
-        <PortfolioSection />
-        <AboutSection />
-        <ReelsSection />
+        <PortfolioSection items={portfolio} profile={profile} />
+        <AboutSection profile={profile} />
+        <ReelsSection profile={profile} />
         <TestimonialsSection />
         <BookingSteps />
         <CtaBanner />
       </main>
 
-      <Footer />
+      <Footer profile={profile} />
     </div>
   );
 }

@@ -2,27 +2,33 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND_CONFIG, SERVICES } from "@/data/siteData";
+import { DEFAULT_SITE_PROFILE } from "@/data/siteProfile";
+import type { SiteProfile } from "@/types";
 
-export default function Footer() {
+export default function Footer({
+  profile = DEFAULT_SITE_PROFILE,
+}: {
+  profile?: SiteProfile;
+}) {
   const socialLinks = [
     {
       label: "Instagram",
-      href: BRAND_CONFIG.socials.instagramUrl,
+      href: profile.instagram_url,
       icon: "/images/instagram-24.png",
     },
     {
       label: "Facebook",
-      href: BRAND_CONFIG.socials.facebookUrl,
+      href: profile.facebook_url,
       icon: "/images/facebook-24.png",
     },
     {
       label: "WhatsApp",
-      href: `https://wa.me/${BRAND_CONFIG.phoneRaw}`,
+      href: `https://wa.me/${profile.phone_raw}`,
       icon: "/images/whatsapp-24.svg",
     },
     {
       label: "YouTube",
-      href: BRAND_CONFIG.socials.youtubeUrl,
+      href: profile.youtube_url,
       icon: "/images/youtube-24.png",
     },
   ];
@@ -125,8 +131,8 @@ export default function Footer() {
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0 text-gold-light"
                 />
-                <a href={`tel:+${BRAND_CONFIG.phoneRaw}`} className={linkClass}>
-                  {BRAND_CONFIG.phoneDisplay}
+                <a                 href={`tel:+${profile.phone_raw}`} className={linkClass}>
+                  {profile.phone_display}
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -135,10 +141,10 @@ export default function Footer() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-light"
                 />
                 <a
-                  href={`mailto:${BRAND_CONFIG.email}`}
+                  href={`mailto:${profile.email}`}
                   className={`${linkClass} break-all`}
                 >
-                  {BRAND_CONFIG.email}
+                  {profile.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -146,7 +152,7 @@ export default function Footer() {
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0 text-gold-light"
                 />
-                <span>{BRAND_CONFIG.hours}</span>
+                <span>{profile.hours}</span>
               </li>
             </ul>
           </div>

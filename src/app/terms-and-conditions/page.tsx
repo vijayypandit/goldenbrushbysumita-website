@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalSection } from "@/components/LegalPage";
+import { getPublicSiteProfile } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | GoldenBrush by Sumita",
@@ -49,13 +50,16 @@ const SECTIONS: LegalSection[] = [
   },
 ];
 
-export default function TermsAndConditionsPage() {
+export default async function TermsAndConditionsPage() {
+  const profile = await getPublicSiteProfile();
+
   return (
     <LegalPage
       title="Terms & Conditions"
       introduction="These terms cover use of the GoldenBrush by Sumita website and the booking enquiry process."
       lastUpdated="December 2, 2026"
       sections={SECTIONS}
+      profile={profile}
     />
   );
 }

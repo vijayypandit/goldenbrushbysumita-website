@@ -5,8 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award } from "lucide-react";
 import { ABOUT_HIGHLIGHTS, BRAND_CONFIG } from "@/data/siteData";
+import { DEFAULT_SITE_PROFILE } from "@/data/siteProfile";
+import type { SiteProfile } from "@/types";
 
-export default function AboutSection() {
+export default function AboutSection({
+  profile = DEFAULT_SITE_PROFILE,
+}: {
+  profile?: SiteProfile;
+}) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -23,10 +29,11 @@ export default function AboutSection() {
           <div className="relative aspect-[4/4.7] overflow-hidden rounded-[1.5rem] border border-white/80 bg-champagne shadow-[0_22px_52px_-28px_rgba(58,36,43,0.48)]">
             {!imgError ? (
               <Image
-                src="/images/about-portrait.jpg"
+                src={profile.portrait_url}
                 alt="Sumita, founder of GoldenBrush by Sumita"
                 fill
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 80vw, 448px"
+                unoptimized
                 className="object-cover object-[center_8%]"
                 onError={() => setImgError(true)}
               />
@@ -59,16 +66,7 @@ export default function AboutSection() {
           </p>
 
           <p className="mt-5 max-w-2xl text-sm leading-7 text-espresso/75 sm:text-base">
-            Welcome to <strong>GoldenBrush by Sumita</strong>. Trained at{" "}
-            <strong className="font-semibold text-espresso">
-              {BRAND_CONFIG.academy}
-            </strong>
-            , I create bridal and occasion looks across{" "}
-            <strong className="font-semibold text-espresso">
-              {BRAND_CONFIG.location}
-            </strong>
-            . My focus is on thoughtful, long-wearing makeup, hairstyling, and
-            nail looks that help you feel like yourself.
+            {profile.bio}
           </p>
 
           <div className="mt-7 grid grid-cols-2 border-y border-gold/25 py-3 md:grid-cols-4 md:py-4">

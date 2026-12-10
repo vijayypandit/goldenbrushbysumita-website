@@ -12,16 +12,19 @@ import {
   UserRound,
 } from "lucide-react";
 import Image from "next/image";
-import { BRAND_CONFIG, SERVICES } from "@/data/siteData";
+import { SERVICES } from "@/data/siteData";
+import { DEFAULT_SITE_PROFILE } from "@/data/siteProfile";
 import { INDIAN_CITY_SUGGESTIONS } from "@/data/indianCities";
-import { BookingFormData } from "@/types";
+import { BookingFormData, SiteProfile } from "@/types";
 
 interface ContactBookingFormProps {
   defaultService: string;
+  profile?: SiteProfile;
 }
 
 export default function ContactBookingForm({
   defaultService,
+  profile = DEFAULT_SITE_PROFILE,
 }: ContactBookingFormProps) {
   const [form, setForm] = useState<BookingFormData>({
     name: "",
@@ -69,7 +72,7 @@ export default function ContactBookingForm({
   };
 
   const handleWhatsApp = () => {
-    const url = `https://wa.me/${BRAND_CONFIG.phoneRaw}?text=${encodeURIComponent(
+    const url = `https://wa.me/${profile.phone_raw}?text=${encodeURIComponent(
       buildInquiryText("whatsapp")
     )}`;
     window.open(url, "_blank", "noopener,noreferrer");
@@ -80,7 +83,7 @@ export default function ContactBookingForm({
     const url = new URL("https://mail.google.com/mail/");
     url.searchParams.set("view", "cm");
     url.searchParams.set("fs", "1");
-    url.searchParams.set("to", BRAND_CONFIG.email);
+    url.searchParams.set("to", profile.email);
     url.searchParams.set("su", subject);
     url.searchParams.set("body", buildInquiryText("email"));
     window.open(url.toString(), "_blank", "noopener,noreferrer");
