@@ -9,7 +9,6 @@ import { logger } from "@/lib/logger";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const supabase = createSupabaseBrowserClient();
   const [email, setEmail] = useState(ADMIN_EMAIL);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -26,6 +25,7 @@ export default function AdminLoginPage() {
 
     setIsSubmitting(true);
     try {
+      const supabase = createSupabaseBrowserClient();
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
