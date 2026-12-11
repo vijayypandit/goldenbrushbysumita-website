@@ -47,7 +47,6 @@ function PortfolioCard({
           fill
           sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 256px"
           loading="lazy"
-          unoptimized={item.imageSrc.startsWith("http")}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           onError={() => setImgError(true)}
         />
@@ -291,7 +290,6 @@ export default function PortfolioSection({
                 alt={lightboxItem.title}
                 fill
                 sizes="(max-width: 767px) 100vw, 55vw"
-                unoptimized={lightboxItem.imageSrc.startsWith("http")}
                 className="object-contain"
               />
             </div>

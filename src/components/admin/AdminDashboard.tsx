@@ -35,6 +35,7 @@ const CATEGORIES: PortfolioRow["category"][] = [
   "Model",
 ];
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+const PORTFOLIO_PAGE_SIZE = 6;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const BUSINESS_HOUR_OPTIONS = [
   "Mon – Sun: By Appointment",
@@ -108,16 +109,18 @@ function FieldWithIcon({
   icon: Icon,
   children,
   alignTop = false,
+  iconClassName = "text-[#A06A70]",
 }: {
   icon: LucideIcon;
   children: ReactNode;
   alignTop?: boolean;
+  iconClassName?: string;
 }) {
   return (
     <span className="relative block">
       <Icon
         aria-hidden="true"
-        className={`pointer-events-none absolute left-3.5 z-10 h-4 w-4 text-[#A06A70] ${
+        className={`pointer-events-none absolute left-3.5 z-10 h-4 w-4 ${iconClassName} ${
           alignTop ? "top-3.5" : "top-1/2 -translate-y-1/2"
         }`}
         strokeWidth={1.8}
@@ -138,6 +141,7 @@ export default function AdminDashboard({
   const supabase = useMemo(() => createSupabaseBrowserClient(), []);
   const [profile, setProfile] = useState(initialProfile);
   const [portfolio, setPortfolio] = useState(initialPortfolio);
+  const [portfolioPage, setPortfolioPage] = useState(1);
   const [portraitFile, setPortraitFile] = useState<File | null>(null);
   const [newImage, setNewImage] = useState<File | null>(null);
   const [status, setStatus] = useState("");
@@ -150,6 +154,19 @@ export default function AdminDashboard({
     caption: "",
     is_published: true,
   });
+  const portfolioPageCount = Math.max(1, Math.ceil(portfolio.length / PORTFOLIO_PAGE_SIZE));
+  const currentPortfolioPage = Math.min(portfolioPage, portfolioPageCount);
+  const portfolioStartIndex = (currentPortfolioPage - 1) * PORTFOLIO_PAGE_SIZE;
+  const visiblePortfolio = portfolio.slice(
+    portfolioStartIndex,
+    portfolioStartIndex + PORTFOLIO_PAGE_SIZE,
+  );
+  const pageNumbers = Array.from({ length: portfolioPageCount }, (_, index) => index + 1)
+    .filter((page) =>
+      page === 1 ||
+      page === portfolioPageCount ||
+      Math.abs(page - currentPortfolioPage) <= 1,
+    );
 
   async function uploadImage(file: File, folder: string) {
     await validateImage(file);
@@ -277,7 +294,9 @@ export default function AdminDashboard({
         throw new Error(`Could not add portfolio item: ${insertError.message}`);
       }
 
-      setPortfolio((current) => [...current, data].sort((a, b) => a.sort_order - b.sort_order));
+      const nextPortfolio = [...portfolio, data].sort((a, b) => a.sort_order - b.sort_order);
+      setPortfolio(nextPortfolio);
+      setPortfolioPage(Math.ceil(nextPortfolio.length / PORTFOLIO_PAGE_SIZE));
       setNewItem({
         title: "",
         category: "Bridal",
@@ -369,7 +388,14 @@ export default function AdminDashboard({
         throw new Error(`Could not remove ${item.title} from the portfolio: ${deleteError.message}`);
       }
 
-      setPortfolio((current) => current.filter((entry) => entry.id !== item.id));
+      const nextPortfolio = portfolio.filter((entry) => entry.id !== item.id);
+      setPortfolio(nextPortfolio);
+      setPortfolioPage(
+        Math.min(
+          portfolioPage,
+          Math.max(1, Math.ceil(nextPortfolio.length / PORTFOLIO_PAGE_SIZE)),
+        ),
+      );
       const path = getStoragePath(item.image_url);
       if (path) {
         const { error: storageError } = await supabase.storage
@@ -490,17 +516,12 @@ export default function AdminDashboard({
   return (
     <main className="min-h-screen bg-[#F7EEF0] px-4 py-7 text-[#402B32] sm:px-6 sm:py-10 lg:px-8">
       <div className="mx-auto w-full max-w-6xl">
-        <header className="relative mb-8 overflow-hidden rounded-[1.5rem] border border-[#DAB98F]/55 bg-[#442333] text-[#FFF9F4] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_5px_0_#D9C3BF,0_18px_36px_rgba(77,39,54,0.16)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_0%,rgba(221,185,143,0.16),transparent_46%)]"
-          />
-          <div aria-hidden="true" className="absolute bottom-5 left-0 top-5 w-1 rounded-r-full bg-[#DAB98F]" />
+        <header className="relative mb-8 overflow-hidden rounded-[1.5rem] border border-[#D8C29F]/35 bg-[#352831] text-[#FFFDFC] shadow-[0_16px_40px_rgba(54,39,47,0.12)]">
           <div className="relative grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 p-5 sm:grid-cols-[210px_minmax(0,1fr)_180px] sm:gap-6 sm:p-7">
             <Link
               href="/"
               aria-label="GoldenBrush by Sumita home"
-              className="relative block h-16 w-24 sm:h-36 sm:w-[210px]"
+              className="relative block h-16 w-24 overflow-hidden rounded-xl border border-[#E6D8C5] bg-[#F5EFE6] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_18px_rgba(0,0,0,0.16)] sm:h-36 sm:w-[210px]"
             >
               <Image
                 src="/images/goldenbrush-luxury-beauty-logo.png"
@@ -508,22 +529,22 @@ export default function AdminDashboard({
                 fill
                 sizes="(max-width: 640px) 96px, 210px"
                 loading="eager"
-                className="object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.22)]"
+                className="object-contain p-2 drop-shadow-[0_4px_12px_rgba(0,0,0,0.16)]"
               />
             </Link>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold tracking-[0.18em] text-[#E7CFAF]">
-                YOUR CREATIVE WORKSPACE
+              <p className="text-xs font-medium tracking-[0.08em] text-[#DCC7A8]">
+                Your creative workspace
               </p>
-              <h1 className="mt-2 font-serif text-[2rem] font-medium leading-[1.02] tracking-[-0.035em] text-[#FFF9F4] sm:text-[3.25rem]">
+              <h1 className="mt-2 font-sans text-[2rem] font-semibold leading-tight tracking-[-0.045em] text-[#FFFDFC] sm:text-5xl">
                 GoldenBrush Atelier
               </h1>
-              <p className="mt-2 font-serif text-sm italic leading-relaxed text-[#F2DFD1] sm:text-base">
+              <p className="mt-1 text-sm leading-relaxed text-[#E6DCDD] sm:text-base">
                 Every detail, made to feel like you.
               </p>
-              <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#EAD5D0]">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7CFAF]/35 bg-[#FFF9F4]/10 px-2.5 py-1 font-semibold text-[#F0D8B5]">
+              <p className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#E6DCDD]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCC7A8]/30 bg-white/5 px-2.5 py-1 font-semibold text-[#EAD9BE]">
                   <ShieldCheck aria-hidden="true" size={14} strokeWidth={1.8} />
                   Admin
                 </span>
@@ -534,7 +555,7 @@ export default function AdminDashboard({
               </p>
             </div>
 
-            <div className="col-span-2 flex items-center justify-between border-t border-[#E7CFAF]/20 pt-3 sm:col-span-1 sm:flex-col sm:items-end sm:justify-center sm:gap-1 sm:border-0 sm:pt-0">
+            <div className="col-span-2 flex items-center justify-between border-t border-white/10 pt-3 sm:col-span-1 sm:flex-col sm:items-end sm:justify-center sm:gap-1 sm:border-0 sm:pt-0">
               <div className="relative h-20 w-20 sm:h-36 sm:w-36">
                 <Image
                   src="/images/makeup_icon_cutout.png"
@@ -547,7 +568,7 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="rounded-full border border-[#E8D4BD]/70 bg-[#FFF9F4] px-4 py-2.5 text-sm font-semibold text-[#692F46] shadow-[0_3px_0_#D5BFAE] transition hover:-translate-y-0.5 hover:shadow-[0_5px_0_#D5BFAE] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F0D8B5]/40"
+                className="rounded-lg border border-white/30 bg-white/5 px-4 py-2.5 text-sm font-semibold text-[#FFFDFC] transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#DCC7A8]/35"
               >
                 Sign out
               </button>
@@ -564,7 +585,7 @@ export default function AdminDashboard({
           </div>
         )}
 
-        <section className="mb-8 rounded-[1.25rem] border border-[#E7D8D4] border-t-4 border-t-[#A96B70] bg-[#FFFEFC] p-5 shadow-[0_4px_0_#E5D8D4,0_14px_28px_rgba(77,39,54,0.06)] sm:p-7">
+        <section className="mb-8 w-full rounded-[1.25rem] border border-[#E7D8D4] border-t-4 border-t-[#A96B70] bg-[#FFFEFC] p-5 shadow-[0_4px_0_#E5D8D4,0_14px_28px_rgba(77,39,54,0.06)] sm:p-7">
           <div className="mb-6 flex items-start gap-3 border-b border-[#EFE4DF] pb-5">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#E7D8D4] bg-[#F8EFF0] text-[#8D3E58] shadow-[0_2px_0_#E9D9D4]">
               <UserRound aria-hidden="true" size={19} strokeWidth={1.8} />
@@ -579,14 +600,18 @@ export default function AdminDashboard({
 
           <form onSubmit={handleSaveProfile} className="grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)]">
             <div>
-              <div className="relative mb-3 aspect-square overflow-hidden rounded-md border border-gold/20 bg-champagne">
+              <div className="relative mb-3 aspect-[2/3] w-full max-w-[200px] overflow-hidden">
                 <Image
                   src={profile.portrait_url}
                   alt="Current profile portrait"
                   fill
                   sizes="220px"
                   unoptimized
-                  className="object-cover"
+                  className="object-contain object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-2/5 bg-gradient-to-l from-[#FFFEFC] to-transparent"
                 />
               </div>
               <label className={labelClass} htmlFor="portrait-file">Portrait image</label>
@@ -612,7 +637,7 @@ export default function AdminDashboard({
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="sm:col-span-2">
                 <span className={labelClass}>Bio</span>
-                <FieldWithIcon icon={AlignLeft} alignTop>
+                <FieldWithIcon icon={AlignLeft} alignTop iconClassName="text-[#8D3E58]">
                   <textarea
                     required
                     rows={4}
@@ -624,7 +649,7 @@ export default function AdminDashboard({
               </label>
               <label>
                 <span className={labelClass}>Phone shown on site</span>
-                <FieldWithIcon icon={Phone}>
+                <FieldWithIcon icon={Phone} iconClassName="text-emerald-600">
                   <input
                     required
                     type="tel"
@@ -640,7 +665,7 @@ export default function AdminDashboard({
               </label>
               <label>
                 <span className={labelClass}>WhatsApp number (digits only)</span>
-                <FieldWithIcon icon={MessageCircle}>
+                <FieldWithIcon icon={MessageCircle} iconClassName="text-green-600">
                   <input
                     required
                     type="tel"
@@ -656,13 +681,13 @@ export default function AdminDashboard({
               </label>
               <label>
                 <span className={labelClass}>Contact email</span>
-                <FieldWithIcon icon={Mail}>
+                <FieldWithIcon icon={Mail} iconClassName="text-violet-600">
                   <input required type="email" value={profile.email} onChange={(event) => setProfile({ ...profile, email: event.target.value })} className={fieldClass} />
                 </FieldWithIcon>
               </label>
               <label>
                 <span className={labelClass}>Business hours</span>
-                <FieldWithIcon icon={Clock}>
+                <FieldWithIcon icon={Clock} iconClassName="text-amber-600">
                   <select
                     value={isPresetHours ? profile.hours : "custom"}
                     onChange={(event) => setProfile({
@@ -678,7 +703,7 @@ export default function AdminDashboard({
                   </select>
                 </FieldWithIcon>
                 {!isPresetHours && (
-                  <FieldWithIcon icon={Clock}>
+                  <FieldWithIcon icon={Clock} iconClassName="text-amber-600">
                     <input
                       required
                       aria-label="Custom business hours"
@@ -692,31 +717,31 @@ export default function AdminDashboard({
               </label>
               <label>
                 <span className={labelClass}>Instagram handle</span>
-                <FieldWithIcon icon={Instagram}>
+                <FieldWithIcon icon={Instagram} iconClassName="text-fuchsia-600">
                   <input required value={profile.instagram_handle} onChange={(event) => setProfile({ ...profile, instagram_handle: event.target.value })} className={fieldClass} />
                 </FieldWithIcon>
               </label>
               <label>
                 <span className={labelClass}>Instagram URL</span>
-                <FieldWithIcon icon={Link2}>
+                <FieldWithIcon icon={Link2} iconClassName="text-purple-600">
                   <input required type="url" value={profile.instagram_url} onChange={(event) => setProfile({ ...profile, instagram_url: event.target.value })} className={fieldClass} />
                 </FieldWithIcon>
               </label>
               <label>
                 <span className={labelClass}>YouTube handle</span>
-                <FieldWithIcon icon={Youtube}>
+                <FieldWithIcon icon={Youtube} iconClassName="text-red-600">
                   <input required value={profile.youtube_handle} onChange={(event) => setProfile({ ...profile, youtube_handle: event.target.value })} className={fieldClass} />
                 </FieldWithIcon>
               </label>
               <label>
                 <span className={labelClass}>YouTube URL</span>
-                <FieldWithIcon icon={Link2}>
+                <FieldWithIcon icon={Link2} iconClassName="text-red-500">
                   <input required type="url" value={profile.youtube_url} onChange={(event) => setProfile({ ...profile, youtube_url: event.target.value })} className={fieldClass} />
                 </FieldWithIcon>
               </label>
               <label className="sm:col-span-2">
                 <span className={labelClass}>Facebook URL</span>
-                <FieldWithIcon icon={Facebook}>
+                <FieldWithIcon icon={Facebook} iconClassName="text-blue-600">
                   <input required type="url" value={profile.facebook_url} onChange={(event) => setProfile({ ...profile, facebook_url: event.target.value })} className={fieldClass} />
                 </FieldWithIcon>
               </label>
@@ -792,8 +817,64 @@ export default function AdminDashboard({
             </div>
           </form>
 
+          {portfolio.length > PORTFOLIO_PAGE_SIZE && (
+            <nav
+              aria-label="Portfolio pagination"
+              className="mb-5 flex flex-wrap items-center justify-between gap-3"
+            >
+              <p aria-live="polite" className="text-sm text-espresso/65">
+                Showing {portfolioStartIndex + 1}–
+                {Math.min(portfolioStartIndex + PORTFOLIO_PAGE_SIZE, portfolio.length)} of{" "}
+                {portfolio.length} images
+              </p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setPortfolioPage(currentPortfolioPage - 1)}
+                  disabled={currentPortfolioPage === 1}
+                  className="rounded-lg border border-[#E8D8D2] bg-white px-3 py-2 text-sm font-medium text-[#573744] transition-colors hover:bg-[#F8EFF0] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#9F4C64]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Previous
+                </button>
+                {pageNumbers.map((page, index) => {
+                  const previousPage = pageNumbers[index - 1];
+                  return (
+                    <span key={page} className="inline-flex items-center gap-1.5">
+                      {previousPage && page - previousPage > 1 && (
+                        <span aria-hidden="true" className="px-1 text-espresso/45">
+                          …
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setPortfolioPage(page)}
+                        aria-current={page === currentPortfolioPage ? "page" : undefined}
+                        aria-label={`Go to portfolio page ${page}`}
+                        className={`min-w-9 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#9F4C64]/20 ${
+                          page === currentPortfolioPage
+                            ? "border-[#8D3E58] bg-[#8D3E58] text-white"
+                            : "border-[#E8D8D2] bg-white text-[#573744] hover:bg-[#F8EFF0]"
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    </span>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => setPortfolioPage(currentPortfolioPage + 1)}
+                  disabled={currentPortfolioPage === portfolioPageCount}
+                  className="rounded-lg border border-[#E8D8D2] bg-white px-3 py-2 text-sm font-medium text-[#573744] transition-colors hover:bg-[#F8EFF0] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#9F4C64]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Next
+                </button>
+              </div>
+            </nav>
+          )}
+
           <div className="space-y-4">
-            {portfolio.map((item) => (
+            {visiblePortfolio.map((item) => (
               <PortfolioEditor
                 key={item.id}
                 item={item}

@@ -15,3 +15,14 @@ body {
   background: #F2C9D4;
   color: #3A242B;
 }
+
+.service-card__overlay {
+  top: -4px;
+  height: calc(100% + 4px);
+}
+
+@media (min-width: 1024px) {
+  .service-card {
+    height: 365px;
+  }
+}

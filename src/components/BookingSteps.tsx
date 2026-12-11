@@ -96,11 +96,20 @@ export default function BookingSteps() {
                   Booking &amp; payment terms
                 </h3>
                 <p className="mt-1 text-sm leading-relaxed text-espresso/75">
-                  A 30% advance confirms and secures your date.{" "}
-                  <strong className="text-[#9E3A54]">
-                    The advance is non-refundable.
+                  A{" "}
+                  <strong className="rounded bg-[#FFF1F4] px-1.5 py-0.5 font-semibold text-[#9E3A54]">
+                    30% advance
                   </strong>{" "}
-                  The remaining balance is due on your event date.
+                  confirms and secures your date.{" "}
+                  <strong className="font-semibold text-[#9E3A54]">
+                    The advance is non-refundable.
+                  </strong>
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-espresso/75">
+                  The remaining balance is due on{" "}
+                  <strong className="font-semibold text-espresso">
+                    your event date.
+                  </strong>
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-espresso/60">
                   Any changes or exceptions are discussed directly and confirmed

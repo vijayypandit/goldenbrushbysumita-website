@@ -13,37 +13,67 @@ function ReviewCard({ review }: { review: TestimonialItem }) {
     .slice(0, 2);
 
   return (
-    <article className="flex h-full flex-col rounded-xl border border-gold/20 bg-white p-5 shadow-[0_14px_34px_-26px_rgba(58,36,43,0.42)] sm:p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <Quote
-          aria-hidden="true"
-          className="h-7 w-7 fill-[#E8AABD]/20 text-[#B55B72]"
-        />
-        <span className="rounded-full bg-[#FFF4F6] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-dark">
-          Client review
-        </span>
-      </div>
+    <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-[#C08D3C]/45 bg-white/60 shadow-[0_14px_38px_-20px_rgba(192,141,60,0.36),0_0_20px_rgba(192,141,60,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-inset ring-white/75 backdrop-blur-xl transition-shadow duration-300 hover:shadow-[0_18px_42px_-18px_rgba(192,141,60,0.5),0_0_26px_rgba(192,141,60,0.18),inset_0_1px_0_rgba(255,255,255,0.98)] motion-reduce:transition-none">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/80 via-white/20 to-[#F0D8A5]/25"
+      />
+      <div className="relative z-10 flex h-full flex-col p-5 sm:p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <Quote
+            aria-hidden="true"
+            className="h-7 w-7 fill-[#E8AABD]/20 text-[#B55B72]"
+          />
+          <span className="rounded-full bg-[#FFF4F6] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-dark">
+            Client review
+          </span>
+        </div>
 
-      <blockquote className="flex-1 text-sm leading-6 text-espresso/80">
-        &ldquo;{review.quote}&rdquo;
-      </blockquote>
-
-      <footer className="mt-5 flex items-center gap-3 border-t border-gold/15 pt-4">
         <div
-          aria-hidden="true"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-gradient-to-br from-[#FFF6F8] to-[#F4DDE4] font-serif text-sm font-semibold text-gold-dark"
+          role="img"
+          aria-label={`${review.rating} out of 5 stars`}
+          className="mb-3 flex items-center gap-1"
         >
-          {initials}
+          {Array.from({ length: 5 }, (_, index) => (
+            <Star
+              key={index}
+              aria-hidden="true"
+              className={`h-4 w-4 ${
+                index < review.rating
+                  ? "fill-[#C08D3C] text-[#C08D3C]"
+                  : "fill-transparent text-[#C08D3C]/45"
+              }`}
+            />
+          ))}
+          <span aria-hidden="true" className="ml-1 text-xs font-semibold text-[#7C653B]">
+            {review.rating}/5
+          </span>
         </div>
-        <div className="min-w-0">
-          <p className="font-serif text-sm font-semibold text-espresso">
-            {review.clientName}
-          </p>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-espresso/60">
-            {review.service} · {review.location}
-          </p>
-        </div>
-      </footer>
+
+        <blockquote className="flex-1 text-sm leading-6 text-espresso/80">
+          &ldquo;{review.quote}&rdquo;
+        </blockquote>
+
+        <footer className="mt-5 flex items-center gap-3 border-t border-gold/15 pt-4">
+          <div
+            aria-hidden="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C08D3C]/40 bg-gradient-to-br from-[#FFF8E8] to-[#F0D8A5] font-serif text-sm font-semibold text-[#7C653B]"
+          >
+            {initials}
+          </div>
+          <div className="min-w-0">
+            <p className="font-serif text-sm font-semibold text-espresso">
+              {review.clientName}
+            </p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-espresso/60">
+              <span className="font-semibold text-[#7C653B]">
+                {review.service}
+              </span>{" "}
+              · {review.location}
+            </p>
+          </div>
+        </footer>
+      </div>
     </article>
   );
 }

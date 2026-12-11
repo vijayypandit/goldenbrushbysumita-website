@@ -5,11 +5,15 @@ import type {
 } from "@/lib/supabase/database.types";
 import { logger } from "@/lib/logger";
 
-export async function getAdminDashboardData(): Promise<{
+type SupabaseServerClient = Awaited<ReturnType<typeof createSupabaseServerClient>>;
+
+export async function getAdminDashboardData(
+  existingClient?: SupabaseServerClient
+): Promise<{
   profile: SiteProfileRow;
   portfolio: PortfolioRow[];
 }> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = existingClient ?? (await createSupabaseServerClient());
   const [profileResult, portfolioResult] = await Promise.all([
     supabase.from("site_profile").select("*").eq("id", "main").single(),
     supabase

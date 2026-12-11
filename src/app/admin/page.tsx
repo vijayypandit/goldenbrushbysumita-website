@@ -8,9 +8,10 @@ import { logger } from "@/lib/logger";
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
+  let supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>;
   let email: unknown;
   try {
-    const supabase = await createSupabaseServerClient();
+    supabase = await createSupabaseServerClient();
     const { data, error } = await supabase.auth.getClaims();
     if (error) {
       logger.traceError("AdminPage:Auth", "Failed to verify admin claims", error);
@@ -39,7 +40,7 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
-  const { profile, portfolio } = await getAdminDashboardData();
+  const { profile, portfolio } = await getAdminDashboardData(supabase);
 
   return <AdminDashboard initialProfile={profile} initialPortfolio={portfolio} />;
 }

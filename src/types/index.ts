@@ -12,7 +12,9 @@ export interface ServiceItem {
   title: string;
   description: string;
   iconName: "crown" | "sparkles" | "flower" | "scissors" | "camera" | "brush";
-  imageSrc?: string;
+  photoSrc: string;
+  photoAlt: string;
+  photoPosition?: "center" | "top";
   category: Exclude<ServiceCategory, "All">;
 }
 
@@ -59,6 +61,7 @@ export interface TestimonialItem {
   clientName: string;
   location: string;
   service: string;
+  rating: 4 | 5;
 }
 
 export interface BookingFormData {
