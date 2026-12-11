@@ -119,7 +119,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Editorial & Fashion Makeup",
     description: "High-fashion makeup for editorials, runway, and creative shoots.",
     iconName: "sparkles",
-    photoSrc: "/images/editorial_makeup.png.jfif",
+    photoSrc: "/images/editorial_makeup.png",
     photoAlt: "Editorial fashion makeup look",
     photoPosition: "top",
     category: "Editorial",
